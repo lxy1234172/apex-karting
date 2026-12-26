@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101616">
+  <meta name="description" content="APEX Karting 是一款免费的 3D 卡丁车计时游戏。驾驶 Club 70 和 Club 125，在四条赛道挑战自己的幽灵车。支持键盘、手柄和触屏。">
+  <meta property="og:title" content="APEX Karting · 卡丁车计时赛">
+  <meta property="og:description" content="四条赛道，两款卡丁车。直接在浏览器挑战个人最快圈速。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://raw.githubusercontent.com/lxy1234172/apex-karting/main/web/screenshots/kart.webp">
+  <title>APEX Karting · 卡丁车计时赛</title>
+  $GODOT_HEAD_INCLUDE
+  <link rel="preload" as="font" type="font/woff2" href="display.woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="canvas" tabindex="0" aria-label="APEX Karting 游戏画面">需要支持 WebGL 2 的浏览器。</canvas>
+  <main id="lobby">
+    <div class="hero"><img src="screenshots/kart.webp" alt="柳湾短道上的橙色 27 号 Club 125 卡丁车" fetchpriority="high"></div>
+    <header>
+      <a class="brand" href="./"><img src="badge.svg" width="36" height="36" alt="">APEX MOTORSPORT</a>
+      <nav aria-label="游戏信息">
+        <button id="help"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.75" y="5" width="20.5" height="14" rx="2"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M8 15h8"/></svg>操作指南</button>
+        <a href="https://github.com/lxy1234172/apex-karting" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </header>
+    <div class="pitch">
+      <p class="eyebrow"><span></span>卡丁车计时赛</p>
+      <h1>APEX<br><em>KARTING</em></h1>
+      <p class="line">四条赛道，两款赛车。超越上一圈的自己。</p>
+      <div class="actions">
+        <button id="start"><i aria-hidden="true"></i><span>开始游戏</span><kbd>Enter</kbd></button>
+        <span class="hint">键盘 / 手柄 / 触屏</span>
+      </div>
+      <div role="status" id="status" aria-live="polite"></div>
+      <progress id="progress" max="100" value="0" hidden></progress>
+      <noscript>请启用 JavaScript 后重新加载页面。</noscript>
+    </div>
+    <section class="gallery" aria-label="游戏实机截图">
+      <button class="shot" data-image="bay"><img alt="" src="screenshots/bay.webp">柳湾短道</button>
+      <button class="shot" data-image="snow"><img alt="" src="screenshots/snow.webp">松岭赛道</button>
+      <button class="shot" data-image="italy"><img alt="" src="screenshots/italy.webp">洛纳托</button>
+      <button class="shot" data-image="rain"><img alt="" src="screenshots/rain.webp">亨克</button>
+      <button class="shot" data-image="hands"><img alt="" src="screenshots/hands.webp">驾驶位</button>
+      <button class="shot" data-image="rear"><img alt="" src="screenshots/rear.webp">赛车细节</button>
+    </section>
+    <footer><span>APEX KARTING &nbsp; / &nbsp; 0.7.0</span><button id="credits">许可与致谢</button></footer>
+  </main>
+  <dialog id="viewer" aria-label="查看实机图"><form method="dialog"><button class="close" aria-label="关闭">×</button></form>
+    <img id="full" alt="">
+    <div class="caption"><button id="prev">上一张</button><strong id="caption"></strong><button id="next">下一张</button></div>
+  </dialog>
+  <dialog id="info" aria-labelledby="heading"><form method="dialog"><button class="close" aria-label="关闭">×</button></form>
+    <h2 id="heading">操作指南</h2>
+    <div id="controls">
+      <p>选好车型和赛道后，按 Enter 或点「进入赛道」。第一次通过起跑线后开始计时。</p>
+      <dl><dt>油门 / 制动</dt><dd>W / S · 方向键上下</dd>
+        <dt>转向</dt><dd>A / D · 方向键左右</dd>
+        <dt>轻踩踏板 / 倒车</dt><dd>按住 Shift / X</dd>
+        <dt>切换视角 / 左右看</dt><dd>V / Q、E</dd>
+        <dt>救援 / 暂停</dt><dd>R / Esc</dd>
+        <dt>查看赛车 / 调校</dt><dd>主菜单 C / T</dd></dl>
+      <p>手柄用左摇杆转向，RT 加速，LT 制动，X 切换视角。触屏设备请横屏游玩。</p>
+      <p>圈速、调校和幽灵车保存在当前浏览器。清除网站数据或退出隐私浏览可能会丢失记录。</p>
+    </div>
+    <div id="notices" hidden>
+      <p>游戏作者 <a target="_blank" rel="noopener" href="https://github.com/lxy1234172">lxy1234172</a> · <a href="licenses/LICENSE.txt" target="_blank" rel="noopener">MIT + NO CLAUDE 1.0</a></p>
+      <p><a href="licenses/Godot.txt" target="_blank" rel="noopener">Godot Engine 4.7.1</a> · <a href="licenses/Godot-Copyright.txt" target="_blank" rel="noopener">引擎第三方声明</a></p>
+      <p><a href="licenses/OFL.txt" target="_blank" rel="noopener">Noto Sans SC 字体子集 · SIL OFL 1.1</a></p>
+      <p>欧洲赛道依据公开资料手工绘制，场地和地标经过简化。完整参考资料见 <a href="https://github.com/lxy1234172/apex-karting#赛道" target="_blank" rel="noopener">项目说明</a>。</p>
+    </div>
+  </dialog>
+  <div id="rotate">请将设备横过来驾驶</div>
+  <script id="config" type="application/json">$GODOT_CONFIG</script>
+  <script src="$GODOT_URL" defer></script>
+  <script src="launcher.js" defer></script>
+</body>
+</html>

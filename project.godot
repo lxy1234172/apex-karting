@@ -1,0 +1,43 @@
+; Godot Engine project
+config_version=5
+
+[application]
+config/name="APEX Karting"
+config/version="0.7.0"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+boot_splash/show_image=false
+config/icon="res://assets/icon.svg"
+
+[display]
+window/size/viewport_width=1440
+window/size/viewport_height=900
+window/size/window_width_override=1280
+window/size/window_height_override=800
+window/dpi/allow_hidpi=true
+window/dpi/allow_hidpi.web=false
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[input]
+
+look_left={
+"deadzone": 0.18,
+"events": [Object(InputEventKey,"physical_keycode":81), Object(InputEventJoypadMotion,"device":-1,"axis":2,"axis_value":-1.0)]
+}
+look_right={
+"deadzone": 0.18,
+"events": [Object(InputEventKey,"physical_keycode":69), Object(InputEventJoypadMotion,"device":-1,"axis":2,"axis_value":1.0)]
+}
+
+[physics]
+common/physics_ticks_per_second=120
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+anti_aliasing/quality/msaa_3d=1
+anti_aliasing/quality/msaa_3d.web=0
+lights_and_shadows/directional_shadow/size.web=2048
+environment/defaults/default_clear_color=Color(0.12, 0.16, 0.17, 1)
+textures/vram_compression/import_etc2_astc=true

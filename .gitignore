@@ -1,0 +1,14 @@
+.godot/
+.import/
+export_credentials.cfg
+build/
+dist/
+.mimosa/
+backup_*/
+.DS_Store
+*.tmp
+*.log
+*.pck
+.env
+.env.*
+__pycache__/
